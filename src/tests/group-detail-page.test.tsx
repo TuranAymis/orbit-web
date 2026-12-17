@@ -7,6 +7,7 @@ import { GroupDetailPage } from "@/pages/groups/GroupDetailPage";
 import type { AuthSession, OrbitUserRole } from "@/features/auth/types";
 import * as deleteGroupApi from "@/features/groups/delete-group/api/deleteGroup";
 import * as groupDetailApi from "@/features/groups/get-group-detail/api/getGroupDetail";
+import * as galleryApi from "@/features/groups/gallery/api/groupGallery";
 
 function createSession(role: OrbitUserRole = "user"): AuthSession {
   return {
@@ -96,6 +97,7 @@ function renderGroupDetail(
 describe("GroupDetailPage", () => {
   beforeEach(() => {
     vi.restoreAllMocks();
+    vi.spyOn(galleryApi, "listGroupGallery").mockResolvedValue([]);
   });
 
   it("uses the route param to load group detail and renders mapped data", async () => {
@@ -160,7 +162,7 @@ describe("GroupDetailPage", () => {
       "aria-selected",
       "true",
     );
-    expect(screen.getByText(/community snapshots/i)).toBeInTheDocument();
+    expect(screen.getByText(/grup galerisi/i)).toBeInTheDocument();
   });
 
   it("renders about tab details from real group information", async () => {
@@ -204,7 +206,7 @@ describe("GroupDetailPage", () => {
     expect(screen.getByText(/no upcoming group events yet/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole("tab", { name: /gallery/i }));
-    expect(screen.getByText(/no gallery items yet/i)).toBeInTheDocument();
+    expect(await screen.findByText(/henüz fotoğraf yok/i)).toBeInTheDocument();
   });
 
   it("renders the chat tab as a group-chat entry surface", async () => {

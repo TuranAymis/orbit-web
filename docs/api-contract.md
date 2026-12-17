@@ -6,6 +6,7 @@ Backend routes currently return bare arrays for `/groups`, `/events`, `/notifica
 | --- | --- | --- |
 | Group image | `image_url` (list), `cover_image_url` (detail/create), `imageUrl`, `coverImageUrl` | `src/entities/group/mappers.ts` |
 | Group list | array, `items`, `data`, `groups` | `src/entities/group/mappers.ts` |
+| Group gallery | `group_id`, `uploader_id`, `content_type`, `size_bytes`, `created_at`, `image_url`, `can_delete` (no aliases); upload sends the raw image as the body | `src/entities/group/mappers.ts` |
 | Event image | `cover_image_url` (backend), `image_url`, `coverImageUrl`, `imageUrl` | `src/entities/event/mappers.ts` |
 | Event time | `starts_at`/`ends_at` (list/detail), `start_time`/`end_time` (create/read), `startsAt`/`endsAt` | `src/entities/event/mappers.ts` |
 | Event list | array, `items`, `data`, `events` | `src/entities/event/mappers.ts` |

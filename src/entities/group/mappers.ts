@@ -3,10 +3,22 @@ import type {
   GroupDetail,
   GroupEventPreview,
   GroupGalleryItem,
+  GroupGalleryImage,
   GroupMemberPreview,
   GroupStatSummary,
 } from "@/entities/group/model/types";
 import { mapCollection } from "@/shared/lib/http/collectionMapper";
+
+export function mapGroupGalleryImage(payload: {
+  id: string; group_id: string; uploader_id: string; content_type: string;
+  size_bytes: number; created_at: string; image_url: string; can_delete: boolean;
+}): GroupGalleryImage {
+  return {
+    id: payload.id, groupId: payload.group_id, uploaderId: payload.uploader_id,
+    contentType: payload.content_type, sizeBytes: payload.size_bytes,
+    createdAt: payload.created_at, imageUrl: payload.image_url, canDelete: payload.can_delete,
+  };
+}
 interface CreatedGroup {
   id: string; ownerId: string; name: string; description: string | null;
   coverImageUrl: string | null; category: string | null; location: string | null;

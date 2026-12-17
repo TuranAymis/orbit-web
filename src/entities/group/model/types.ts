@@ -26,6 +26,17 @@ export interface GroupGalleryItem {
   alt: string;
 }
 
+export interface GroupGalleryImage {
+  id: string;
+  groupId: string;
+  uploaderId: string;
+  contentType: string;
+  sizeBytes: number;
+  createdAt: string;
+  imageUrl: string;
+  canDelete: boolean;
+}
+
 export interface GroupMemberPreview {
   id: string;
   name: string;
