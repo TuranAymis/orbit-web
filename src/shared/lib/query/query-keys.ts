@@ -4,6 +4,7 @@ export const orbitQueryKeys = {
     list: ["groups"] as const,
     all: ["groups"] as const,
     detail: (groupId: string) => ["groups", "detail", groupId] as const,
+    gallery: (groupId: string) => ["groups", "gallery", groupId] as const,
     joinedState: ["groups", "joined-state"] as const,
   },
   events: {

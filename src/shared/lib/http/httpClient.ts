@@ -103,7 +103,8 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   const isJsonBody =
     options.body !== undefined &&
     options.body !== null &&
-    !(options.body instanceof FormData);
+    !(options.body instanceof FormData) &&
+    !(options.body instanceof Blob);
 
   if (isJsonBody && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
@@ -135,6 +136,19 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 }
 
 export const httpClient = {
+  async getBlob(path: string): Promise<Blob> {
+    const headers = new Headers();
+    const token = getStoredAccessToken();
+    if (token) headers.set("Authorization", `Bearer ${token}`);
+    const response = await fetch(buildUrl(path), { headers });
+    if (!response.ok) {
+      if (response.status === 401 && typeof window !== "undefined") {
+        window.dispatchEvent(new CustomEvent(AUTH_INVALID_EVENT));
+      }
+      throw await parseError(response);
+    }
+    return response.blob();
+  },
   get<T>(path: string, options?: RequestOptions) {
     return request<T>(path, { ...options, method: "GET" });
   },
